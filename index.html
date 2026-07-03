@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vectr — Minimal Editorial Finance & Portfolio Analytics Workspace</title>
+  <meta name="description" content="Institutional-grade market intelligence and portfolio analytics designed with absolute restraint. Timeless precision for sovereign investors.">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Minimal Sticky Navigation Header -->
+  <header class="nav-header" id="navHeader">
+    <div class="container nav-container">
+      <a href="#" class="nav-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass">
+          <circle cx="12" cy="12" r="10"/>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+        </svg>
+        <span>Vectr</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#" class="nav-link active">Journal</a></li>
+          <li><a href="#workspace" class="nav-link">Workspace</a></li>
+          <li><a href="#editorial" class="nav-link">Intelligence</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+      
+      <div class="nav-cta">
+        <button class="btn-primary" onclick="scrollToWorkspace()">Access Platform</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu">
+            <line x1="4" x2="20" y1="12" y2="12"/>
+            <line x1="4" x2="20" y1="6" y2="6"/>
+            <line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile Menu Overlay -->
+  <div class="mobile-nav-overlay" id="mobileMenuOverlay">
+    <ul class="mobile-menu">
+      <li><a href="#" class="nav-link" onclick="toggleMobileMenu()">Journal</a></li>
+      <li><a href="#workspace" class="nav-link" onclick="toggleMobileMenu()">Workspace</a></li>
+      <li><a href="#editorial" class="nav-link" onclick="toggleMobileMenu()">Intelligence</a></li>
+      <li><a href="#about" class="nav-link" onclick="toggleMobileMenu()">About</a></li>
+      <li><button class="btn-primary" onclick="toggleMobileMenu(); scrollToWorkspace();">Access Platform</button></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section with Film Grain & Vignette Overlay -->
+  <section class="hero-section">
+    <div class="hero-bg-container">
+      <img src="assets/running.jpg" alt="Businessmen Running" class="hero-bg-image">
+      <div class="hero-overlay"></div>
+      <div class="film-grain"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <h1>Move Before Everyone Else.</h1>
+        <p>Institutional-grade market intelligence for investors who value precision over noise.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToWorkspace()">Enter Workspace</button>
+          <a href="#editorial" class="btn-secondary">Read Manifest</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workspace / Portfolio Analytics Section (Soft Charcoal) -->
+  <section id="workspace" class="workspace-wrapper section-padding">
+    <div class="container grid-editorial">
+      
+      <div class="workspace-header">
+        <div class="workspace-header-title">
+          <h2>Portfolio Workspace</h2>
+          <p>Real-time analytics and transaction management system.</p>
+        </div>
+        <div class="workspace-controls-container">
+          <ul class="workspace-controls" id="workspaceTabs">
+            <li><button class="workspace-tab active" data-tab="capital">Capital Flow</button></li>
+            <li><button class="workspace-tab" data-tab="yield">Yield Yields</button></li>
+            <li><button class="workspace-tab" data-tab="assets">Asset Distribution</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Dashboard Grid -->
+      <div class="dashboard-grid">
+        
+        <!-- Main Panel: Interactive SVG Chart & Stats Grid -->
+        <div class="dashboard-panel-main">
+          
+          <!-- Elegant Line Chart -->
+          <div class="chart-container">
+            <div class="chart-header">
+              <span class="chart-title">PERFORMANCE METRICS (YTD)</span>
+              <div class="chart-legend">
+                <span class="legend-item">
+                  <span class="legend-dot primary"></span>
+                  Active Allocation
+                </span>
+                <span class="legend-item">
+                  <span class="legend-dot secondary"></span>
+                  Benchmark Index
+                </span>
+              </div>
+            </div>
+            
+            <!-- Dynamic SVG Chart Canvas -->
+            <div class="chart-canvas-wrapper" id="chartWrapper">
+              <svg class="analytics-svg" id="performanceChart" viewBox="0 0 800 320" preserveAspectRatio="none">
+                <!-- Grid Lines -->
+                <line x1="0" y1="80" x2="800" y2="80" class="chart-grid-line" />
+                <line x1="0" y1="160" x2="800" y2="160" class="chart-grid-line" />
+                <line x1="0" y1="240" x2="800" y2="240" class="chart-grid-line" />
+                
+                <!-- Chart Paths (Dynamic) -->
+                <path d="" class="chart-path primary" id="primaryPath"></path>
+                <path d="" class="chart-path secondary" id="secondaryPath"></path>
+                
+                <!-- X-Axis Labels (Dynamic) -->
+                <g id="xAxisLabels"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Portfoilo Details stats row -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--grid-gap);">
+            <div class="dashboard-card">
+              <span class="dashboard-card-label">Net Asset Value</span>
+              <div class="dashboard-card-value">
+                <span>$42.82M</span>
+              </div>
+              <span class="dashboard-card-subtext trend-up">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up" style="width: 14px; height: 14px;">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                  <polyline points="16 7 22 7 22 13"/>
+                </svg>
+                +1.28% Today
+              </span>
+            </div>
+
+            <div class="dashboard-card">
+              <span class="dashboard-card-label">Absolute Return</span>
+              <div class="dashboard-card-value">
+                <span>24.81%</span>
+              </div>
+              <span class="dashboard-card-subtext trend-up">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up" style="width: 14px; height: 14px;">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                  <polyline points="16 7 22 7 22 13"/>
+                </svg>
+                +3.4% vs Benchmark
+              </span>
+            </div>
+
+            <div class="dashboard-card">
+              <span class="dashboard-card-label">Liquid Reserves</span>
+              <div class="dashboard-card-value">
+                <span>12.4%</span>
+              </div>
+              <span class="dashboard-card-subtext">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" style="width: 14px; height: 14px; stroke: var(--text-dim-light);">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" x2="12" y1="16" y2="12"/>
+                  <line x1="12" x2="12.01" y1="8" y2="8"/>
+                </svg>
+                Allocated to T-Bills
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Side Panel: Transactions & Allocation Details -->
+        <div class="dashboard-panel-side">
+          
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <h3 style="font-size: 1rem; letter-spacing: var(--tracking-wide); text-transform: uppercase; color: var(--text-muted-light); border-bottom: 1px solid var(--border-dark); padding-bottom: 1rem; margin-bottom: 0.5rem;">Recent Clearing</h3>
+            
+            <div class="table-wrapper">
+              <table class="transaction-table">
+                <thead>
+                  <tr>
+                    <th>Security</th>
+                    <th>Type</th>
+                    <th style="text-align: right;">Value</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionList">
+                  <!-- Dynamic rows generated in JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="dashboard-card" style="min-height: auto; gap: 1rem;">
+            <span class="dashboard-card-label">System Integrity</span>
+            <p style="font-size: 0.85rem; color: var(--text-muted-light); line-height: 1.5;">All executions are routed through institutional prime brokers. Assets held in segregated custody at Bank of New York Mellon.</p>
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--accent-forest-muted);">
+              <span style="display:inline-block; width: 6px; height: 6px; background-color: var(--accent-forest-muted); border-radius: 50%;"></span>
+              Direct API Connected
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Editorial Section: The balanced photograph and commentary -->
+  <section id="editorial" class="editorial-photo-section section-padding">
+    <div class="container grid-editorial">
+      
+      <div class="photo-container">
+        <div class="photo-frame">
+          <img src="assets/cash.jpg" alt="Archival vault image">
+          <div class="photo-caption">
+            <span>FIGURE 1.2 — SEGREGATED DEPOSITORY ACCESS</span>
+            <span>ARCHIVE 1989</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-aside">
+        <span class="label">Manifesto</span>
+        <h3>The Premium of Silence.</h3>
+        <p>In an era where algorithmic noise and immediate gratification dictate capital allocation, true preservation requires strategic withdrawal. The most valuable moves are not broadcast; they are executed with absolute privacy. We build platforms that respect your intelligence by refusing to solicit your attention.</p>
+        <div>
+          <a href="#about" class="btn-secondary">Explore Philosophy</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Core Principles Features Section -->
+  <section id="about" class="features-section section-padding">
+    <div class="container grid-editorial">
+      
+      <div class="feature-column">
+        <span class="feature-number">01 / RESTRAINT</span>
+        <h4>Restraint over decoration</h4>
+        <p>Every pixel represents a decision. If an interface element does not assist in high-value comprehension, it does not belong on screen. Generous space is not empty; it is breathing room for intelligence.</p>
+      </div>
+
+      <div class="feature-column">
+        <span class="feature-number">02 / ARCHITECTURAL</span>
+        <h4>Invisible structures</h4>
+        <p>Our dashboard aligns to a typographic grid that preserves horizontal and vertical relationships, mirroring the layouts of classical design journals and museum catalogs.</p>
+      </div>
+
+      <div class="feature-column">
+        <span class="feature-number">03 / PERFORMANCE</span>
+        <h4>Uncompromised speeds</h4>
+        <p>Engineered without heavy frameworks or bloated abstractions. Hand-optimized JavaScript ensures immediate calculations and seamless fluid navigation across any scale of portfolio.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="footer-minimal">
+    <div class="container footer-grid">
+      <div class="footer-logo">
+        VECTR GROUP
+      </div>
+      
+      <ul class="footer-nav">
+        <li><a href="#" class="footer-link">Terms of Service</a></li>
+        <li><a href="#" class="footer-link">Regulatory Disclosures</a></li>
+        <li><a href="#" class="footer-link">SIPC & FDIC Custody</a></li>
+        <li><a href="#" class="footer-link">Contact</a></li>
+      </ul>
+      
+      <div class="footer-copy">
+        &copy; 2026 Vectr Capital Markets LLC. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lucide SVG Icons Library -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Dynamic dashboard behavior logic -->
+  <script src="index.js"></script>
+</body>
+</html>
